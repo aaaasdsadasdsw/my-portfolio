@@ -1,0 +1,191 @@
+/* 1. Настройки фона и переменных */
+:root {
+    --primary-dark: #0f172a;    /* Глубокий темно-синий */
+    --accent-cyan: #22d3ee;     /* Яркий циан для акцентов */
+    --text-light: #f8fafc;
+    --glass-bg: rgba(15, 23, 42, 0.8); /* Полупрозрачный фон для карточек */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-light);
+    line-height: 1.7;
+    /* Установка фонового изображения на всю страницу */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 2. Шапка профиля */
+header {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--accent-cyan), #0891b2);
+    color: white;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px; /* Более современная форма */
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 3.2rem;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 3. Карточки с эффектом стекла (Glassmorphism) */
+main {
+    max-width: 850px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px); /* Размытие фона за карточкой */
+    -webkit-backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    color: var(--accent-cyan);
+}
+
+/* Сетка навыков */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.skill-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+}
+
+.skill-item:hover {
+    background: var(--accent-cyan);
+    color: var(--primary-dark);
+    transform: translateY(-5px);
+}
+
+/* Кнопки контактов */
+.contact-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.contact-btn {
+    text-decoration: none;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* Фото профиля */
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid var(--accent-cyan);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Список */
+.styled-list li {
+    list-style: none;
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.styled-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+/* Анимация */
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
